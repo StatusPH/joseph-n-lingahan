@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joseph N. Lingahan - Professional Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      /* Core Theme Variables */
+      --accent: #F1C40F; /* Ben&Ben Lifetime Yellow */
+      --accent-muted: #334155;
+
+      /* Dark Mode Palette (Requested: Dark Mode — Sleek and modern) */
+      --bg-color: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+
+      /* Typography */
+      --font-heading: 'DM Serif Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 4px;
+    }
+
+    /* Print disabled for website */
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    /* Resets */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-wrap: break-word;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-heading);
+      font-weight: normal;
+      color: var(--text-main);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-view-cv {
+      background-color: var(--accent);
+      color: #0f172a !important;
+      padding: 8px 20px;
+      border-radius: var(--radius);
+      font-weight: 700;
+    }
+
+    .btn-view-cv:hover {
+      opacity: 0.9;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-main);
+      margin-bottom: 4px;
+      border-radius: 2px;
+    }
+
+    .hamburger span:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 40px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background-color: var(--accent-muted);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 0 auto 24px auto;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #64748b;
+    }
+
+    .status-badge[data-status*="open" i] .status-indicator,
+    .status-badge[data-status*="available" i] .status-indicator,
+    .status-badge[data-status*="looking" i] .status-indicator {
+      background-color: #22c55e;
+      box-shadow: 0 0 0 rgba(34, 197, 94, 0.4);
+      animation: pulse-glow 2s infinite;
+    }
+
+    @keyframes pulse-glow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-meta-item svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-image img {
+      border-radius: 12px;
+      width: 200px;
+      height: 200px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      background-color: var(--bg-secondary);
+    }
+
+    /* Standard Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-inner {
+      background-color: var(--bg-secondary);
+      padding: 64px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      font-size: 2.25rem;
+      margin-bottom: 40px;
+      color: var(--text-main);
+    }
+
+    /* About */
+    .about-text {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 800px;
+      white-space: pre-wrap;
+      text-align: justify;
+      word-break: break-word;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-pill {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 24px;
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .skill-pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    /* Timeline (Experience / Education) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .timeline-meta {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .timeline-title {
+      font-size: 1.35rem;
+      font-family: var(--font-heading);
+      margin: 0;
+      color: var(--text-main);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .timeline-subtitle {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #020617;
+      color: #fff;
+      padding: 64px 0;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .social-links a {
+      color: #94a3b8;
+      transition: color 0.15s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+    }
+
+    .social-links svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .footer-meta {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 860px) {
+      .hero-image {
+        max-width: 100%;
+        order: -1;
+      }
+
+      .timeline-item {
+        gap: 12px;
+      }
+
+      .timeline-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .timeline-meta {
+        padding-top: 0;
+        margin-bottom: 0;
+        color: var(--accent);
+        white-space: normal;
+      }
+
+      .about-text {
+        text-align: left;
+      }
+
+      .section-inner {
+        padding: 40px 24px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid var(--border-color);
+        gap: 20px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="logo">Joseph N. Lingahan</div>
+      <button class="hamburger" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-menu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="./cv.html" class="btn-view-cv">View CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-image">
+        <img src="./profile.jpg" alt="Joseph N. Lingahan Profile Photo">
+      </div>
+      <div class="hero-content">
+        <div class="status-badge" data-status="not open for work">
+          <div class="status-indicator"></div>
+          not open for work
+        </div>
+        <h1>Joseph N. Lingahan</h1>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+            </svg>
+            San Jose Del Monte Bulacan
+          </div>
+          <div class="hero-meta-item">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+            Megnazaria@gmail.com
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-inner">
+        <h2 class="section-header">Professional Summary</h2>
+        <div class="about-text">A dedicated and versatile professional currently based in Brunei, focused on advancing technical expertise in welding and HVAC systems. With a strong background in construction, maintenance, and retail operations, I bring a proactive approach to problem-solving and a commitment to personal and professional growth. My focus is on mastering high-demand industrial skills while maintaining a balanced, growth-oriented mindset.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="bg-shade">
+    <div class="container">
+      <div class="section-inner">
+        <h2 class="section-header">Work Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Aircond technician</h3>
+              <div class="timeline-meta">February 2026 – February 2028</div>
+            </div>
+            <div class="timeline-subtitle">Brunei</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Stock clerk</h3>
+              <div class="timeline-meta">September 2025 – January 2026</div>
+            </div>
+            <div class="timeline-subtitle">SM Masinag</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Resort/hotel staff/maintenance</h3>
+              <div class="timeline-meta">June 2024 – May 2025</div>
+            </div>
+            <div class="timeline-subtitle">Maintenance Operations</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Construction worker</h3>
+              <div class="timeline-meta">May 2022 – July 2022</div>
+            </div>
+            <div class="timeline-subtitle">Pasay Project</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-inner">
+        <h2 class="section-header">Education</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Technical Education</h3>
+              <div class="timeline-meta">2018 – 2020</div>
+            </div>
+            <div class="timeline-subtitle">Buhi Lyceum</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Secondary Education</h3>
+              <div class="timeline-meta">2014 – 2018</div>
+            </div>
+            <div class="timeline-subtitle">Towerville National High School</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Primary Education</h3>
+              <div class="timeline-meta">2007 – 2014</div>
+            </div>
+            <div class="timeline-subtitle">Towerville Elementary School</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-inner">
+        <h2 class="section-header">Skills & Expertise</h2>
+        
+        <h3 class="timeline-title" style="margin-bottom: 16px; font-size: 1.25rem;">Technical Skills</h3>
+        <div class="skills-grid" style="margin-bottom: 32px;">
+          <span class="skill-pill">Welding</span>
+          <span class="skill-pill">Aircond Technician</span>
+        </div>
+
+        <h3 class="timeline-title" style="margin-bottom: 16px; font-size: 1.25rem;">Soft Skills</h3>
+        <div class="skills-grid" style="margin-bottom: 32px;">
+          <span class="skill-pill">Multitasking</span>
+          <span class="skill-pill">Problem Solving</span>
+          <span class="skill-pill">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pre-employment" class="bg-shade">
+    <div class="container">
+      <div class="section-inner">
+        <h2 class="section-header">Pre-employment Readiness</h2>
+        <div class="skills-grid">
+          <span class="skill-pill">SSS Number</span>
+          <span class="skill-pill">TIN Number</span>
+          <span class="skill-pill">PhilHealth ID</span>
+          <span class="skill-pill">Pag-IBIG MID</span>
+          <span class="skill-pill">NBI Clearance</span>
+          <span class="skill-pill">Police Clearance</span>
+          <span class="skill-pill">Valid Passport</span>
+          <span class="skill-pill">Birth Certificate (PSA)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">StatusPH</div>
+      <div class="footer-meta">
+        <strong>Stand out.</strong> Because every professional deserves their own premium website.<br>
+        Built with StatusPH.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', function () {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
+  </script>
+</body>
+
+</html>
